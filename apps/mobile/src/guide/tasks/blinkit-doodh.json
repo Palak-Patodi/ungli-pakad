@@ -1,0 +1,47 @@
+{
+  "id": "blinkit-doodh",
+  "version": 1,
+  "appPackage": "com.grofers.customerapp",
+  "titleHi": "ब्लिंकिट से दूध",
+  "steps": [
+    {
+      "key": "open_search",
+      "screenSignature": ["blinkit", "grofers"],
+      "selectors": [
+        { "type": "text", "values": ["Search", "खोजें"] },
+        { "type": "contentDescription", "values": ["Search"] }
+      ],
+      "instructionHi": "खोज बॉक्स दबाओ",
+      "instructionHiSimple": "खोज पर टैप करो"
+    },
+    {
+      "key": "search_doodh",
+      "screenSignature": ["search"],
+      "selectors": [
+        { "type": "text", "values": ["doodh", "दूध", "milk", "Amul"] }
+      ],
+      "instructionHi": "दूध वाला पैक चुनो",
+      "instructionHiSimple": "दूध चुनो"
+    },
+    {
+      "key": "add_to_cart",
+      "screenSignature": ["add"],
+      "selectors": [
+        { "type": "text", "values": ["ADD", "Add to cart", "जोड़ें"] },
+        { "type": "contentDescription", "values": ["Add"] }
+      ],
+      "instructionHi": "जोड़ें या ADD दबाओ",
+      "instructionHiSimple": "ADD दबाओ"
+    },
+    {
+      "key": "open_cart",
+      "screenSignature": ["cart"],
+      "selectors": [
+        { "type": "contentDescription", "values": ["Cart", "कार्ट"] },
+        { "type": "text", "values": ["Cart", "कार्ट"] }
+      ],
+      "instructionHi": "कार्ट खोलो — भुगतान खुद करना",
+      "instructionHiSimple": "कार्ट दबाओ। पैसे आप खुद दो"
+    }
+  ]
+}

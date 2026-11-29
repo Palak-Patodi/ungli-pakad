@@ -1,0 +1,36 @@
+{
+  "id": "whatsapp-video-call",
+  "version": 1,
+  "appPackage": "com.whatsapp",
+  "titleHi": "व्हाट्सएप वीडियो कॉल",
+  "steps": [
+    {
+      "key": "open_chats",
+      "screenSignature": ["whatsapp", "chats"],
+      "selectors": [
+        { "type": "text", "values": ["Chats", "चैट"] },
+        { "type": "contentDescription", "values": ["Chats"] }
+      ],
+      "instructionHi": "चैट वाला हिस्सा खोलो",
+      "instructionHiSimple": "चैट दबाओ"
+    },
+    {
+      "key": "open_contact_beta",
+      "screenSignature": ["chats"],
+      "selectors": [
+        { "type": "text", "values": ["Beta", "बेटा"] }
+      ],
+      "instructionHi": "बेटा नाम वाली लाइन दबाओ",
+      "instructionHiSimple": "बेटा पर टैप करो"
+    },
+    {
+      "key": "tap_video_call",
+      "screenSignature": ["beta"],
+      "selectors": [
+        { "type": "contentDescription", "values": ["Video call", "वीडियो कॉल"] }
+      ],
+      "instructionHi": "वीडियो कॉल का बटन दबाओ",
+      "instructionHiSimple": "वीडियो वाला बटन दबाओ"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Ungli Pakad",
+  "short_name": "Ungli Pakad",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF7EA",
+  "theme_color": "#1F2A5A",
+  "icons": [
+    { "src": "../png/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "../png/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "../png/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

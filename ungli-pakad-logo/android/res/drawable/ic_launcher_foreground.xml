@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Adaptive icon foreground: mark scaled into the 66dp safe zone of the 108dp canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="0.19" android:scaleY="0.19" android:translateX="16" android:translateY="16.2">
+        <path android:strokeColor="#F28A1B" android:strokeAlpha="0.6" android:strokeWidth="6"
+            android:pathData="M136,110a64,64 0 1,0 128,0a64,64 0 1,0 -128,0"/>
+        <path android:fillColor="#F28A1B"
+            android:pathData="M160,110a40,40 0 1,0 80,0a40,40 0 1,0 -80,0"/>
+        <path android:strokeColor="#FFF7EA" android:strokeWidth="44" android:strokeLineCap="round"
+            android:pathData="M110,175 L110,240 A90,90 0 0,0 290,240 L290,175"/>
+    </group>
+</vector>

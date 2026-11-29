@@ -1,56 +1,59 @@
-# Welcome to your Expo app 👋
+# Ungli Pakad
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Voice-first Android guide for Hindi-speaking elders (see [ungli-pakad-prd.md](./ungli-pakad-prd.md)). On-screen chrome is English; spoken prompts stay Hindi.
 
-## Get started
+## Monorepo
 
-1. Install dependencies
+| Package | Path | Role |
+|--------|------|------|
+| `@ungli-pakad/mobile` | `apps/mobile` | Expo / React Native (Android v1) |
+| Python API + agent | `apps/api` | FastAPI + LiveKit Sarvam STT/LLM/TTS agent |
 
-   ```bash
-   npm install
-   ```
+## Prerequisites
 
-2. Start the app
+- Node.js 20+ and pnpm 9+ (mobile)
+- Python 3.11+ and [uv](https://github.com/astral-sh/uv) (API/agent)
+- Docker (Postgres on host port **5433**)
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Setup
 
 ```bash
-npm run reset-project
+pnpm install
+cp .env.example .env   # fill LIVEKIT_* and SARVAM_API_KEY
+docker compose up -d   # Postgres → localhost:5433
+cd apps/api && uv sync && cd ../..
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Run (STT smoke test)
 
-### Other setup steps
+Three terminals:
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+pnpm dev:api      # FastAPI :3000
+pnpm dev:agent    # LiveKit worker (keep running)
+pnpm dev:mobile   # Expo — press w for web, allow mic
+```
 
-## Learn more
+Tap **Speak**, say Hindi/Hinglish (e.g. bhajan, doodh). The agent replies in Hindi; the screen shows short English status (Listening…, task name, Stop).
 
-To learn more about developing your project with Expo, look at the following resources:
+Android native LiveKit is not in Expo Go yet — use web for STT until a development build with `@livekit/react-native` is added.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## Android guide module (Phase 0–1)
 
-## Join the community
+Needs a **development build** (not Expo Go):
 
-Join our community of developers creating universal apps.
+```bash
+pnpm android:device   # expo run:android — plug in a phone
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Then **Family** → enable Accessibility + Overlay → Phase 0 dump. See `apps/mobile/PHASE0.md`.
+
+```bash
+pnpm test             # StepEngine / IntentMatcher / SafetyGuard unit tests
+```
+
+## Docs
+
+- API details: [apps/api/README.md](./apps/api/README.md)
+- Assumptions: [DECISIONS.md](./DECISIONS.md)
+- Phase 0 checklist: [apps/mobile/PHASE0.md](./apps/mobile/PHASE0.md)

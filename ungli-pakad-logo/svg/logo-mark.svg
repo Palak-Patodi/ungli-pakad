@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Ungli Pakad logo">
+  <circle cx="200" cy="110" r="64" fill="none" stroke="#F28A1B" stroke-width="6" opacity=".55"/>
+  <circle cx="200" cy="110" r="40" fill="#F28A1B"/>
+  <path d="M110 175V240A90 90 0 0 0 290 240V175" fill="none" stroke="#1F2A5A" stroke-width="44" stroke-linecap="round"/>
+</svg>

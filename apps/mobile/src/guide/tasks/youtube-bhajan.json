@@ -1,0 +1,37 @@
+{
+  "id": "youtube-bhajan",
+  "version": 1,
+  "appPackage": "com.google.android.youtube",
+  "titleHi": "यूट्यूब पर भजन",
+  "steps": [
+    {
+      "key": "open_search",
+      "screenSignature": ["youtube"],
+      "selectors": [
+        { "type": "contentDescription", "values": ["Search", "खोजें", "Search YouTube"] },
+        { "type": "resourceId", "value": "com.google.android.youtube:id/menu_item_1" }
+      ],
+      "instructionHi": "ऊपर वाला खोज का निशान दबाओ",
+      "instructionHiSimple": "ऊपर खोज पर टैप करो"
+    },
+    {
+      "key": "type_bhajan",
+      "screenSignature": ["search"],
+      "selectors": [
+        { "type": "contentDescription", "values": ["Search YouTube", "Search"] },
+        { "type": "resourceId", "value": "com.google.android.youtube:id/search_edit_text" }
+      ],
+      "instructionHi": "यहाँ भजन लिखो या बोलो",
+      "instructionHiSimple": "भजन लिखो"
+    },
+    {
+      "key": "open_first_result",
+      "screenSignature": ["bhajan", "results"],
+      "selectors": [
+        { "type": "contentDescription", "values": ["play video", "Video"] }
+      ],
+      "instructionHi": "पहला वीडियो दबाओ",
+      "instructionHiSimple": "ऊपर वाला वीडियो दबाओ"
+    }
+  ]
+}

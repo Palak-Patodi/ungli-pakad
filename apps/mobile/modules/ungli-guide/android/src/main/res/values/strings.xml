@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ungli_accessibility_description">Ungli Pakad reads on-screen buttons to show a glowing circle and speak simple Hindi instructions. It never taps for you. It does not read SMS, OTP, chat messages, or payment screens.</string>
+</resources>

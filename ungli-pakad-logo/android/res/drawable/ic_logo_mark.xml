@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full-colour mark for use inside the app (toolbar, splash, empty states). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp" android:height="96dp"
+    android:viewportWidth="400" android:viewportHeight="400">
+    <path android:strokeColor="#F28A1B" android:strokeAlpha="0.55" android:strokeWidth="6"
+        android:pathData="M136,110a64,64 0 1,0 128,0a64,64 0 1,0 -128,0"/>
+    <path android:fillColor="#F28A1B"
+        android:pathData="M160,110a40,40 0 1,0 80,0a40,40 0 1,0 -80,0"/>
+    <path android:strokeColor="#1F2A5A" android:strokeWidth="44" android:strokeLineCap="round"
+        android:pathData="M110,175 L110,240 A90,90 0 0,0 290,240 L290,175"/>
+</vector>
