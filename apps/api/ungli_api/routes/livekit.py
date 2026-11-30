@@ -1,7 +1,7 @@
 import uuid
 from datetime import timedelta
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 from livekit.api import AccessToken, RoomAgentDispatch, RoomConfiguration, VideoGrants
 from pydantic import BaseModel, Field
 
@@ -24,6 +24,15 @@ class TokenResponse(BaseModel):
 @router.post("/token", response_model=TokenResponse, status_code=201)
 def create_token(body: TokenRequest | None = None) -> TokenResponse:
     settings = get_settings()
+    if not all([
+        settings.livekit_url,
+        settings.livekit_api_key,
+        settings.livekit_api_secret,
+    ]):
+        raise HTTPException(
+            status_code=503,
+            detail="Key not set: LiveKit credentials are not configured.",
+        )    
     room = f"ungli-{uuid.uuid4()}"
     identity = (body.identity if body and body.identity else None) or f"elder-{uuid.uuid4().hex[:8]}"
 

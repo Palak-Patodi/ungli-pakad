@@ -14,9 +14,9 @@ class Settings(BaseSettings):
     port: int = 3000
     database_url: str = "postgres://ungli:ungli@localhost:5433/ungli_pakad"
 
-    livekit_url: str
-    livekit_api_key: str
-    livekit_api_secret: str
+    livekit_url: str = ""
+    livekit_api_key: str = ""
+    livekit_api_secret: str = ""
     sarvam_api_key: str = ""
 
     # Must match agent.agent AGENT_NAME

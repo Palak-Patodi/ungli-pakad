@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -33,6 +34,7 @@ Do not invent app button names in English; describe what they see in simple Hind
 @server.rtc_session(agent_name=AGENT_NAME)
 async def entrypoint(ctx: JobContext) -> None:
     ctx.log_context_fields = {"room": ctx.room.name}
+    
     logger.info("joining room=%s as %s", ctx.room.name, AGENT_NAME)
 
     # Sarvam server VAD drives turns; do not also run Silero (DECISIONS.md).
