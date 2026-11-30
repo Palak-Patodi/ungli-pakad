@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
 import * as Speech from 'expo-speech';
+import { useEffect, useRef, useState } from 'react';
+import { Platform, StyleSheet, View } from 'react-native';
 import UngliGuide from '../../modules/ungli-guide';
 
 import { LogoMark } from '@/components/brand/logo-mark';
@@ -107,14 +107,29 @@ export default function HomeScreen() {
           void handleFinalTranscript(text);
         },
         onError: (err) => {
-          setError(err.message);
+          const message = err.message;
+
+          setError(
+            message.toLowerCase().includes('key not set') ||
+              message.includes('503')
+              ? 'Voice assistant unavailable: API key not configured.'
+              : message
+          );
+
           void stopListening();
         },
       });
       sessionRef.current = session;
     } catch (e) {
       setListening(false);
-      setError(e instanceof Error ? e.message : String(e));
+      const message = e instanceof Error ? e.message : String(e);
+
+      setError(
+        message.toLowerCase().includes('key not set') ||
+          message.includes('503')
+          ? 'Voice assistant unavailable: API key not configured.'
+          : message
+      );
     }
   }
 
@@ -135,6 +150,16 @@ export default function HomeScreen() {
           Speak — we point at the right button
         </ThemedText>
       </View>
+
+      {Platform.OS === 'web' ? (
+        <View style={styles.previewNotice}>
+          <ThemedText type="small" style={styles.previewText}>
+            Browser Preview: You are viewing the browser version of Ungli
+            Pakad. The complete Android app experience, including the voice
+            assistant, is demonstrated in the attached YouTube video.
+          </ThemedText>
+        </View>
+      ) : null}
 
       <View style={styles.stage}>
         <MicButton
@@ -188,5 +213,17 @@ const styles = StyleSheet.create({
     color: Brand.indigo,
     paddingHorizontal: Spacing.three,
     maxWidth: 320,
+  },
+  previewNotice: {
+    marginHorizontal: Spacing.four,
+    marginTop: Spacing.three,
+    padding: Spacing.three,
+    backgroundColor: '#FFF0D9',
+    borderRadius: 12,
+  },
+  previewText: {
+    textAlign: 'center',
+    color: '#4A5178',
+    lineHeight: 20,
   },
 });
